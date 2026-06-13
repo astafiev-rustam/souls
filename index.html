@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souls-тест</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container" id="app">
+
+        <!-- Стартовый экран -->
+        <div id="start-screen" class="screen active">
+            <div class="card start-card">
+                <div class="start-icon">🔥</div>
+                <h1>ХУЙ</h1>
+                <p class="subtitle">
+                    Ты ценишь миры FromSoftware.<br>
+                    Докажи, что достоин звания <strong>Повелителя Пепла</strong>.
+                </p>
+                <div class="stats-preview">
+                    <div class="stat-item">25 вопросов</div>
+                    <div class="stat-item">Dark Souls / Demon's Souls / Elden Ring</div>
+                    <div class="stat-item">Приз в конце</div>
+                </div>
+                <button class="btn-primary" onclick="startQuiz()">Начать</button>
+            </div>
+        </div>
+
+        <!-- Экран теста -->
+        <div id="quiz-screen" class="screen">
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span id="progress-text">1 / 25</span>
+                    <span id="score-indicator">0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card question-card">
+                <div class="question-header">
+                    <span class="question-num" id="question-num"></span>
+                    <span class="difficulty-badge" id="difficulty-badge"></span>
+                </div>
+                <div class="question-image-wrapper">
+                    <img id="question-image" src="" alt="">
+                    <div id="image-placeholder" class="image-placeholder">
+                        <span>🖼️</span>
+                    </div>
+                </div>
+                <p class="question-text" id="question-text"></p>
+                <div class="options" id="options"></div>
+            </div>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="result-screen" class="screen">
+            <div class="card result-card">
+                <div class="result-icon" id="result-icon"></div>
+                <h1 id="result-title"></h1>
+                <div class="score-circle" id="score-circle"></div>
+                <p id="result-message"></p>
+                <div class="result-details" id="result-details"></div>
+                <div class="birthday-message" id="birthday-message"></div>
+                <button class="btn-primary" onclick="restartQuiz()">Пройти заново</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

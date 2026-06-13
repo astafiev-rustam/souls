@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #0d0d0d;
+    color: #c4c4c4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Карточки */
+.card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 36px 32px;
+}
+
+.start-card {
+    text-align: center;
+}
+
+.start-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e0e0e0;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.subtitle strong {
+    color: #c8963e;
+    font-weight: 600;
+}
+
+.stats-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 28px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 14px;
+    color: #999;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-icon {
+    width: 22px;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #c8963e;
+    color: #0d0d0d;
+    border: none;
+    padding: 12px 36px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #d4a44e;
+}
+
+.btn-primary:active {
+    background: #b88430;
+}
+
+.hint {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #555;
+}
+
+/* Прогресс-бар */
+.progress-wrapper {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+#score-indicator {
+    color: #c8963e;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 3px;
+    background: #2a2a2a;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #c8963e;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Карточка вопроса */
+.question-card {
+    position: relative;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.question-num {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.difficulty-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 2px 10px;
+    border-radius: 3px;
+}
+
+.difficulty-badge.easy {
+    background: #1a2e1a;
+    color: #6b6;
+    border: 1px solid #2a3e2a;
+}
+
+.difficulty-badge.medium {
+    background: #2e2a1a;
+    color: #ca3;
+    border: 1px solid #3e3a2a;
+}
+
+.difficulty-badge.hard {
+    background: #2e1a1a;
+    color: #c55;
+    border: 1px solid #3e2a2a;
+}
+
+.question-image-wrapper {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: #1a1a1a;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#question-image {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: none;
+}
+
+.image-placeholder {
+    color: #3a3a3a;
+    font-size: 36px;
+    padding: 24px;
+    display: block;
+}
+
+.question-text {
+    font-size: 17px;
+    font-weight: 500;
+    color: #d0d0d0;
+    margin-bottom: 20px;
+    line-height: 1.45;
+}
+
+/* Варианты */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    color: #b0b0b0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.option-btn:hover {
+    background: #222;
+    border-color: #444;
+    color: #d0d0d0;
+}
+
+.option-btn.correct {
+    background: #1a2e1a;
+    border-color: #3a5a3a;
+    color: #8c8;
+}
+
+.option-btn.incorrect {
+    background: #2e1a1a;
+    border-color: #5a3a3a;
+    color: #c66;
+}
+
+.option-btn.disabled {
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+/* Результаты */
+.result-card {
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 18px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    background: #1a1a1a;
+    border: 3px solid #c8963e;
+    color: #c8963e;
+}
+
+#result-message {
+    font-size: 15px;
+    color: #999;
+    margin: 12px 0 20px;
+    line-height: 1.5;
+}
+
+.result-details {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #888;
+}
+
+.birthday-message {
+    background: #1a1a18;
+    border: 1px solid #3a3a2a;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #c4b080;
+    line-height: 1.7;
+}
+
+.birthday-message strong {
+    color: #c8963e;
+    font-size: 18px;
+}
+
+@media (max-width: 500px) {
+    .card {
+        padding: 24px 18px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    .question-text {
+        font-size: 15px;
+    }
+    .option-btn {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+}
